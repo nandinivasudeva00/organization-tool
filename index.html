@@ -30,6 +30,17 @@
           <div id="file-viewer" class="file-viewer">No file open. Pick one on the left or create a new file below.</div>
         </div>
 
+        <div id="file-actions" class="file-actions" hidden>
+          <button id="edit-file-btn" class="terminal-btn" type="button">Edit</button>
+          <button id="delete-file-btn" class="terminal-btn" type="button">Delete</button>
+        </div>
+
+        <div id="file-editor-box" class="editor-box" hidden>
+          <textarea id="edit-file-content" class="terminal-textarea"></textarea>
+          <button id="save-edit-btn" class="terminal-btn" type="button">Save Changes</button>
+          <button id="cancel-edit-btn" class="terminal-btn" type="button">Cancel</button>
+        </div>
+
         <form id="create-file-form" class="create-form">
           <div>CREATE / OVERWRITE FILE</div>
           <input

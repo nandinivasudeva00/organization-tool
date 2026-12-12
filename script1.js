@@ -1,9 +1,19 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const text = "Hello! Welcome to the virtual mind, where every thought is stored in messy organization.";
+  const text = "Hello! Welcome to the retro notes site, where every thought is stored in messy organization.";
   const speed = 75;
   let index = 0;
   let typingTimer = null;
-  let activeFileName = "";
+
+  const fileActions = document.getElementById("file-actions");
+  const editFileBtn = document.getElementById("edit-file-btn");
+  const deleteFileBtn = document.getElementById("delete-file-btn");
+  const fileEditorBox = document.getElementById("file-editor-box");
+  const editFileContent = document.getElementById("edit-file-content");
+  const saveEditBtn = document.getElementById("save-edit-btn");
+  const cancelEditBtn = document.getElementById("cancel-edit-btn");
+
+  let activeFileName = null;
+  let currentFileContent = "";
 
   const target = document.getElementById("typed-text");
   const dbBtn = document.getElementById("access-db-btn");
@@ -26,23 +36,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
   typeWriter();
 
-  async function openFile(filename) {
-    activeFileName = filename;
-    renderFileButtons(Array.from(fileListEl.querySelectorAll("button")).map((b) => b.dataset.filename));
-    fileViewerEl.textContent = `Opening ${filename}...`;
+async function openFile(name) {
+  const res = await fetch(`/api/files/open?name=${encodeURIComponent(name)}`);
+  const data = await res.json();
 
-    try {
-      const res = await fetch(`/api/files/open?name=${encodeURIComponent(filename)}`);
-      const data = await res.json();
-      if (!res.ok) {
-        fileViewerEl.textContent = `[ERROR] ${data.error || "Could not open file."}`;
-        return;
-      }
-      fileViewerEl.textContent = `=== ${data.name} ===\n\n${data.content}`;
-    } catch {
-      fileViewerEl.textContent = "[OFFLINE] Could not reach server.py.";
-    }
+  if (!res.ok) {
+    fileViewer.textContent = data.error || "Could not open file.";
+    fileActions.hidden = true;
+    fileEditorBox.hidden = true;
+    return;
   }
+
+  activeFileName = data.name;
+  currentFileContent = data.content ?? "";
+  fileViewer.textContent = currentFileContent;
+  fileActions.hidden = false;
+  fileEditorBox.hidden = true;
+  highlightActiveFileButton(activeFileName);
+}
+
 
   function renderFileButtons(files) {
     fileListEl.innerHTML = "";
@@ -153,4 +165,61 @@ document.addEventListener("DOMContentLoaded", () => {
   setTimeout(() => {
     playGlitchSequence(0);
   }, 1000);
+}); 
+editFileBtn.addEventListener("click", () => {
+  if (!activeFileName) return;
+  editFileContent.value = currentFileContent;
+  fileEditorBox.hidden = false;
+  editFileContent.focus();
+});
+
+cancelEditBtn.addEventListener("click", () => {
+  fileEditorBox.hidden = true;
+});
+
+saveEditBtn.addEventListener("click", async () => {
+  if (!activeFileName) return;
+
+  const updatedContent = editFileContent.value;
+  const res = await fetch("/api/files/update", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: activeFileName, content: updatedContent }),
+  });
+  const data = await res.json();
+
+  if (!res.ok) {
+    vaultStatus.textContent = data.error || "Failed to update file.";
+    return;
+  }
+
+  currentFileContent = updatedContent;
+  fileViewer.textContent = updatedContent;
+  fileEditorBox.hidden = true;
+  vaultStatus.textContent = `Updated ${data.name}.`;
+});
+
+deleteFileBtn.addEventListener("click", async () => {
+  if (!activeFileName) return;
+
+  const targetName = activeFileName;
+  const res = await fetch("/api/files/delete", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: targetName }),
+  });
+  const data = await res.json();
+
+  if (!res.ok) {
+    vaultStatus.textContent = data.error || "Failed to delete file.";
+    return;
+  }
+
+  activeFileName = null;
+  currentFileContent = "";
+  fileViewer.textContent = "No file open. Pick one on the left or create a new file below.";
+  fileActions.hidden = true;
+  fileEditorBox.hidden = true;
+  vaultStatus.textContent = `Deleted ${data.name}.`;
+  await loadFiles();
 });

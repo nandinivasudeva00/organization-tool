@@ -61,17 +61,23 @@ class MindHandler(SimpleHTTPRequestHandler):
         super().do_GET()
 
     def do_POST(self):
-        if self.path == "/api/files/create":
-            length = int(self.headers.get("Content-Length", "0"))
-            body = self.rfile.read(length).decode("utf-8")
-            try:
-                data = json.loads(body)
-            except json.JSONDecodeError:
-                self._send_json(400, {"error": "Invalid JSON payload."})
-                return
+        parsed = urlparse(self.path)
+        length = int(self.headers.get("Content-Length", "0"))
+        body = self.rfile.read(length).decode("utf-8") if length > 0 else "{}"
 
-            name = str(data.get("name", "")).strip()
-            content = str(data.get("content", ""))
+        try:
+            payload = json.loads(body)
+        except json.JSONDecodeError:
+            self._send_json(400, {"error": "Invalid JSON payload."})
+            return
+
+        if not isinstance(payload, dict):
+            self._send_json(400, {"error": "JSON body must be an object."})
+            return
+
+        if parsed.path == "/api/files/create":
+            name = str(payload.get("name", "")).strip()
+            content = str(payload.get("content", ""))
 
             # Default to .txt if no extension is typed
             if name and "." not in Path(name).name:
@@ -84,6 +90,29 @@ class MindHandler(SimpleHTTPRequestHandler):
 
             target.write_text(content, encoding="utf-8")
             self._send_json(201, {"status": "SAVED", "name": target.name})
+            return
+
+        if parsed.path == "/api/files/update":
+            name = str(payload.get("name", "")).strip()
+            content = str(payload.get("content", ""))
+            target = resolve_vault_path(name)
+            if target is None or not target.is_file():
+                self._send_json(404, {"error": "File not found in vault."})
+                return
+
+            target.write_text(content, encoding="utf-8")
+            self._send_json(200, {"status": "UPDATED", "name": target.name})
+            return
+
+        if parsed.path == "/api/files/delete":
+            name = str(payload.get("name", "")).strip()
+            target = resolve_vault_path(name)
+            if target is None or not target.is_file():
+                self._send_json(404, {"error": "File not found in vault."})
+                return
+
+            target.unlink()
+            self._send_json(200, {"status": "DELETED", "name": target.name})
             return
 
         self._send_json(404, {"error": "Unknown endpoint."})
