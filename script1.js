@@ -1,8 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const text = "Hello! Welcome to the retro notes site, where every thought is stored in messy organization.";
+  const text = "Hello! Welcome to the retro notes site, where every thought is stored.";
   const speed = 75;
   let index = 0;
   let typingTimer = null;
+  let activeFileName = null;
+  let currentFileContent = "";
 
   const fileActions = document.getElementById("file-actions");
   const editFileBtn = document.getElementById("edit-file-btn");
@@ -12,14 +14,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const saveEditBtn = document.getElementById("save-edit-btn");
   const cancelEditBtn = document.getElementById("cancel-edit-btn");
 
-  let activeFileName = null;
-  let currentFileContent = "";
-
   const target = document.getElementById("typed-text");
   const dbBtn = document.getElementById("access-db-btn");
   const vaultPanel = document.getElementById("vault-panel");
   const fileListEl = document.getElementById("file-list");
-  const fileViewerEl = document.getElementById("file-viewer");
+  const fileViewer = document.getElementById("file-viewer");
   const createForm = document.getElementById("create-file-form");
   const nameInput = document.getElementById("new-file-name");
   const contentInput = document.getElementById("new-file-content");
