@@ -1,17 +1,6 @@
 [
   {
-    "id": "MEM-01",
-    "tag": "LVL.01 // BOOT",
-    "text": "Unfiled thought: why do good ideas hit right before sleep?"
-  },
-  {
-    "id": "MEM-02",
-    "tag": "QUEST // BOSS",
-    "text": "Debug cross-file CSS before the CRT signal drops."
-  },
-  {
-    "id": "MEM-03",
-    "tag": "LOG // KERNEL",
-    "text": "Messy organization is still organization if you know the grep."
+    "name": "aim_org-tool.json",
+    "content": "== updates to come: ==\n- Better UI\n- More features\n- Retro vibes\n\n== Personal note ==\nBetter understanding of code, more ideas for website."
   }
 ]
