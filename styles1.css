@@ -203,3 +203,30 @@ body {
   flex-wrap: wrap;
   gap: 10px;
 }
+.graph-controls {
+  display: grid;
+  grid-template-columns: 1fr 90px 90px auto;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+@media (max-width: 640px) {
+  .graph-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.graph-canvas {
+  width: 100%;
+  height: auto;
+  margin-top: 14px;
+  border: 1px solid #00ff41;
+  background-color: #000000;
+  display: block;
+}
+.top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}

@@ -1,66 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Virtual Mind // Terminal</title>
-    <link rel="stylesheet" href="styles1.css" />
-  </head>
-  <body>
-    <main class="terminal-shell">
-      <div class="hud-bar">
-        <span>SYS: VIRTUAL_MIND</span>
-        <span>STORAGE: VAULT/</span>
-        <span>MODE: CRT_198X</span>
-      </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Mind // Terminal</title>
+  <link rel="stylesheet" href="styles1.css" />
+</head>
+<body>
+  <main class="terminal-shell">
+    <div class="hud-bar">
+      <span>SYS: VIRTUAL_MIND</span>
+      <span>STORAGE: VAULT/</span>
+      <span>MODE: CRT_198X</span>
+    </div>
 
-      <div class="prompt-line">
-        <span id="typed-text"></span><span class="cursor"></span>
-      </div>
+    <div class="prompt-line">
+      <span id="typed-text"></span><span class="cursor"></span>
+    </div>
 
+    <div class="top-actions">
       <button id="access-db-btn" class="terminal-btn" type="button">Access Database?</button>
+      <button id="toggle-graph-btn" class="terminal-btn" type="button">Graph Maker</button>
+    </div>
 
-      <section id="vault-panel" class="vault-panel" hidden>
-        <div>VAULT FILESYSTEM // SELECT A FILE TO OPEN</div>
+    <section id="vault-panel" class="vault-panel" hidden>
+      <div>VAULT FILESYSTEM // SELECT A FILE TO OPEN</div>
 
-        <div class="vault-grid">
-          <div>
-            <ul id="file-list" class="file-list"></ul>
-          </div>
-          <div id="file-viewer" class="file-viewer">No file open. Pick one on the left or create a new file below.</div>
+      <div class="vault-grid">
+        <div>
+          <ul id="file-list" class="file-list"></ul>
         </div>
+        <div id="file-viewer" class="file-viewer">No file open. Pick one on the left or create a new file below.</div>
+      </div>
 
-        <div id="file-actions" class="file-actions" hidden>
-          <button id="edit-file-btn" class="terminal-btn" type="button">Edit</button>
-          <button id="delete-file-btn" class="terminal-btn" type="button">Delete</button>
-        </div>
+      <div id="file-actions" class="file-actions" hidden>
+        <button id="edit-file-btn" class="terminal-btn" type="button">Edit</button>
+        <button id="delete-file-btn" class="terminal-btn" type="button">Delete</button>
+      </div>
 
-        <div id="file-editor-box" class="editor-box" hidden>
-          <textarea id="edit-file-content" class="terminal-textarea"></textarea>
+      <div id="file-editor-box" class="editor-box" hidden>
+        <textarea id="edit-file-content" class="terminal-textarea"></textarea>
+        <div class="editor-box-actions">
           <button id="save-edit-btn" class="terminal-btn" type="button">Save Changes</button>
           <button id="cancel-edit-btn" class="terminal-btn" type="button">Cancel</button>
         </div>
+      </div>
 
-        <form id="create-file-form" class="create-form">
-          <div>CREATE / OVERWRITE FILE</div>
-          <input
-            id="new-file-name"
-            class="terminal-input"
-            type="text"
-            placeholder="filename (e.g. dream-log or notes.md)"
-            required
-          />
-          <textarea
-            id="new-file-content"
-            class="terminal-textarea"
-            placeholder="Write whatever you want to store..."
-          ></textarea>
-          <button class="terminal-btn" type="submit">Save File</button>
-          <div id="vault-status" class="status-line"></div>
-        </form>
-      </section>
-    </main>
+      <form id="create-file-form" class="create-form">
+        <div>CREATE / OVERWRITE FILE</div>
+        <input
+          id="new-file-name"
+          class="terminal-input"
+          type="text"
+          placeholder="filename (e.g. dream-log or notes.md)"
+          required
+        />
+        <textarea
+          id="new-file-content"
+          class="terminal-textarea"
+          placeholder="Write whatever you want to store..."
+        ></textarea>
+        <button class="terminal-btn" type="submit">Save File</button>
+        <div id="vault-status" class="status-line"></div>
+      </form>
+    </section>
 
-    <script src="script1.js"></script>
-  </body>
+    <section id="graph-panel" class="vault-panel" hidden>
+      <div>GRAPH PLOTTER // f(x)</div>
+      <div class="graph-controls">
+        <input
+          id="graph-expr"
+          class="terminal-input"
+          type="text"
+          value="sin(x)"
+          placeholder="e.g. x^2, sin(x), cos(2*x)"
+        />
+        <input id="graph-xmin" class="terminal-input" type="number" value="-10" step="1" />
+        <input id="graph-xmax" class="terminal-input" type="number" value="10" step="1" />
+        <button id="plot-graph-btn" class="terminal-btn" type="button">Plot</button>
+      </div>
+      <canvas id="graph-canvas" class="graph-canvas" width="720" height="360"></canvas>
+      <div id="graph-status" class="status-line"></div>
+    </section>
+  </main>
+
+  <script src="script1.js?v=4"></script>
+</body>
 </html>
